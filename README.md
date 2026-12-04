@@ -190,17 +190,3 @@ TabPack achieved an on-time trigger rate of 83.26 ± 19.32%, an early rate of 4.
 | Stroke features | `<patient>/calibration_features.csv`, `<patient>/test_features.csv`, `source_manifest.json` |
 | Stroke evaluation | `test_summary.csv`, `test_patient_metrics.csv`, `test_session_metrics.csv`, `thresholds.csv`, `stance_trigger_predictions.csv`, `paired_threshold_comparison.csv` |
 | CPU benchmark | `inference_latency_cpu.csv`, `inference_latency_cpu_raw.csv`, `latency_sample_manifest.csv`, `latency_settings.json` |
-
-## Additional Experiments
-
-- Planned feature ablation: Z-only PCA4 versus the full neuromuscular–kinematic feature set. This requires the separate Z-only training/evaluation implementation; it is not a mode of the newly supplied Full24 scripts.
-- Planned PCA dimensionality comparison: 8, 12, 16, and no PCA (24 features), using the Full24 training implementation.
-- Planned comparison of threshold calibration objectives and cross-domain SHAP analysis in a common frozen PCA space.
-
-## Scope and Limitations
-
-This is an HR-aligned offline feasibility study, not a prospective real-time FES controller or a clinical intervention study. The reference event is an operational peak-dorsiflexion definition, not independently verified heel rise. The region-specific trigger rule uses reference-event alignment; its performance cannot be assumed to transfer directly to continuous online operation. CPU latency excludes signal preprocessing, feature computation, PCA transformation, communication and stimulation delays. Clinical effectiveness and online deployment remain future work.
-
-## Data Availability and Responsible Use
-
-Obtain the healthy and stroke C3D datasets from their original providers under the applicable terms of use. Do not upload patient recordings, subject-level outputs, or model artifacts without appropriate authorization. Keep generated data and `__pycache__/` out of version control. This repository is intended for research use.
